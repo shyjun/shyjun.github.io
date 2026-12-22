@@ -1,81 +1,409 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Shyju N</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shyju N — Projects</title>
   <meta name="description" content="Shyju N projects – CLI tools, developer utilities and learning apps">
-
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1c1e21;
+      --muted: #5c6670;
+      --border: #e4e7eb;
+      --accent: #0b6bcb;
+      --accent-soft: #e8f2fd;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 10px 28px rgba(16, 24, 40, 0.10);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #171a21;
+        --text: #e8ebef;
+        --muted: #9aa4b2;
+        --border: #262b35;
+        --accent: #6cb4ff;
+        --accent-soft: rgba(108, 180, 255, 0.12);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 0 20px;
+      margin: 0;
+      padding: 0 24px 80px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      background: #fafafa;
-      color: #222;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 8px;
     }
 
     h1 {
-      font-size: 2.5em;
-      margin-bottom: 10px;
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
-    p {
-      color: #555;
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
     }
 
-    ul {
-      margin-top: 30px;
+    .links {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    li {
-      margin: 15px 0;
-      font-size: 1.1em;
-    }
-
-    a {
-      text-decoration: none;
-      color: #0366d6;
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
       font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
-    a:hover {
-      text-decoration: underline;
+    .links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      padding: 15px 20px;
-      border-radius: 8px;
-      background: white;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .card h3 a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+    }
+
+    .card:hover h3 a {
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex: none;
+    }
+
+    .dot.shell     { background: #89e051; }
+    .dot.vim       { background: #199f4b; }
+    .dot.js        { background: #e8c33a; }
+    .dot.python    { background: #3572a5; }
+    .dot.c         { background: #6e7b8b; }
+    .dot.kotlin    { background: #a97bff; }
+    .dot.java      { background: #b07219; }
+    .dot.csharp    { background: #68217a; }
+
+    .source {
+      position: relative;
+      z-index: 1;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .source:hover {
+      text-decoration: underline;
+    }
+
+    .fork-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
-
 <body>
+<main class="wrap">
 
-<h1>Shyju N</h1>
+  <header>
+    <h1>Shyju N</h1>
+    <p class="tagline">Embedded Software Engineer · Linux, Git &amp; Developer Tools · Open-source enthusiast</p>
+    <div class="links">
+      <a href="https://github.com/shyjun" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:n.shyju@gmail.com">Email</a>
+    </div>
+  </header>
 
-<p>Projects and tools I’ve built</p>
+  <section>
+    <h2>Projects <span class="count">11</span></h2>
+    <div class="grid">
 
-<div class="card">
-  <ul>
-    <li>
-      <a href="/opt_select_ncurses/">opt_select_ncurses</a><br>
-      <small>Interactive CLI selector</small>
-    </li>
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/namedir" target="_blank" rel="noopener">namedir</a></h3>
+        <p>Tiny bash utility to bookmark directories and jump to them by name — session or global, with an optional fzf picker.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot shell"></span>Shell</span>
+        </div>
+      </article>
 
-    <li>
-      <a href="/git-rebase-gui/">Git Interactive Rebase GUI</a><br>
-      <small>GUI tool for git rebase -i</small>
-    </li>
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/vim-tree-browse" target="_blank" rel="noopener">vim-tree-browse</a></h3>
+        <p>Interactive tree viewer for Vim. Browse Linux tree output using native folds and file-explorer-style navigation.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot vim"></span>Vim Script</span>
+        </div>
+      </article>
 
-    <li>
-      <a href="/WordSteps/">WordSteps</a><br>
-      <small>Offline-first vocabulary and dictation PWA for kids</small>
-    </li>
-  </ul>
-</div>
+      <article class="card">
+        <h3><a href="/WordSteps/">WordSteps</a></h3>
+        <p>Offline-first English learning PWA for children — vocabulary, spelling dictation and simple sentence generation.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot js"></span>JavaScript</span>
+          <a class="source" href="https://github.com/shyjun/WordSteps" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
 
+      <article class="card">
+        <h3><a href="/git-rebase-gui/">Git Interactive Rebase GUI</a></h3>
+        <p>User-friendly Python GUI for git interactive rebase to streamline commit history management.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot python"></span>Python</span>
+          <a class="source" href="https://github.com/shyjun/git-interactive-rebase-gui-tool" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="/opt_select_ncurses/">opt_select_ncurses</a></h3>
+        <p>Library and simple app to show an ncurses-based multi-choice selection GUI from any CLI output.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot c"></span>C</span>
+          <a class="source" href="https://github.com/shyjun/opt_select_ncurses" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/vim-smart-tag-jump" target="_blank" rel="noopener">vim-smart-tag-jump</a></h3>
+        <p>Smart fzf-based replacement for Vim's tag selector with ctags/cscope support and seamless Ctrl+t navigation.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot vim"></span>Vim Script</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/cstart.sh" target="_blank" rel="noopener">cstart.sh</a></h3>
+        <p>Simple script to manage and navigate C projects using cscope, ctags and vim in bash.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot shell"></span>Shell</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/bmtc_tracker.py" target="_blank" rel="noopener">bmtc_tracker.py</a></h3>
+        <p>Real-time BMTC bus tracker with travel alerts, offline detection and smart schedule-based monitoring.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot python"></span>Python</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/bmtc-bus-tracker" target="_blank" rel="noopener">bmtc-bus-tracker</a></h3>
+        <p>BMTC bus tracker Android app with bus offline notification.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot kotlin"></span>Kotlin</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://shyjun.github.io/pdf-to-png/" target="_blank" rel="noopener">pdf-to-png</a></h3>
+        <p>Android app to export PDF sheets as images and affix the current location.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot kotlin"></span>Kotlin</span>
+          <a class="source" href="https://github.com/shyjun/pdf-to-png" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/screen_capture" target="_blank" rel="noopener">screen_capture</a></h3>
+        <p>Take a screenshot, copy it to clipboard, save or edit quickly.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot csharp"></span>C#</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Forks <span class="count">2</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/gtkterm" target="_blank" rel="noopener">gtkterm</a></h3>
+        <p>GTKTerm: a GTK+ serial port terminal, with signal support to clear_screen.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot c"></span>C</span>
+          <span class="fork-note">fork of <a class="source" href="https://github.com/wvdakker/gtkterm" target="_blank" rel="noopener">wvdakker/gtkterm</a></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/shyjun/tt9" target="_blank" rel="noopener">tt9</a></h3>
+        <p>A T9 keyboard for Android devices with a hardware keypad.</p>
+        <div class="meta">
+          <span class="lang"><span class="dot java"></span>Java</span>
+          <span class="fork-note">fork of <a class="source" href="https://github.com/sspanak/tt9" target="_blank" rel="noopener">sspanak/tt9</a></span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>© Shyju N</span>
+    <span><a href="https://github.com/shyjun" target="_blank" rel="noopener">github.com/shyjun</a></span>
+  </footer>
+
+</main>
 </body>
 </html>
